@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "chem-torches-gametest",
+	"version": "1.0.0",
+	"name": "Chem Torches tests",
+	"description": "Loads the mod and joins a world, then feeds campfires, places coloured torches and throws chems into fire, takes them to the Nether and back and reopens the world, and holds the colour the client draws to what the readme says.",
+	"license": "MIT",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": [
+			"justfatlard.chem_torches.gametest.SmokeTest",
+			"justfatlard.chem_torches.gametest.FlameColours",
+			"justfatlard.chem_torches.gametest.TorchesAndFire",
+			"justfatlard.chem_torches.gametest.Lasting",
+			"justfatlard.chem_torches.gametest.Showcase"
+		]
+	},
+	"depends": {
+		"chem-torches-justfatlard": "*",
+		"fabric-client-gametest-api-v1": "*"
+	}
+}
