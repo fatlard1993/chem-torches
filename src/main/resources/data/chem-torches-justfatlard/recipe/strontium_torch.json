@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"#": "minecraft:stick",
+		"C": "minecraft:redstone",
+		"X": [
+			"minecraft:coal",
+			"minecraft:charcoal"
+		]
+	},
+	"pattern": [
+		"C",
+		"X",
+		"#"
+	],
+	"result": {
+		"count": 4,
+		"id": "chem-torches-justfatlard:strontium_torch"
+	}
+}

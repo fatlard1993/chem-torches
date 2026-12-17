@@ -1,0 +1,21 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "misc",
+	"key": {
+		"#": "minecraft:stick",
+		"C": "minecraft:sulfur",
+		"X": [
+			"minecraft:coal",
+			"minecraft:charcoal"
+		]
+	},
+	"pattern": [
+		"C",
+		"X",
+		"#"
+	],
+	"result": {
+		"count": 4,
+		"id": "chem-torches-justfatlard:sulfur_torch"
+	}
+}

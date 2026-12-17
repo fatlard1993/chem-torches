@@ -1,0 +1,229 @@
+{
+	"parent": "minecraft:block/template_torch",
+	"textures": {
+		"torch": "minecraft:block/torch",
+		"flame": "chem-torches-justfatlard:block/torch_grey"
+	},
+	"elements": [
+		{
+			"from": [
+				7,
+				0,
+				7
+			],
+			"to": [
+				9,
+				10,
+				9
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"down": {
+					"uv": [
+						7,
+						13,
+						9,
+						15
+					],
+					"texture": "#torch",
+					"cullface": "down"
+				},
+				"up": {
+					"uv": [
+						7,
+						6,
+						9,
+						8
+					],
+					"texture": "#torch"
+				},
+				"north": {
+					"uv": [
+						7,
+						6,
+						9,
+						16
+					],
+					"texture": "#torch"
+				},
+				"east": {
+					"uv": [
+						7,
+						6,
+						9,
+						16
+					],
+					"texture": "#torch"
+				},
+				"south": {
+					"uv": [
+						7,
+						6,
+						9,
+						16
+					],
+					"texture": "#torch"
+				},
+				"west": {
+					"uv": [
+						7,
+						6,
+						9,
+						16
+					],
+					"texture": "#torch"
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				-0.1,
+				7
+			],
+			"to": [
+				9,
+				9.9,
+				9
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"down": {
+					"uv": [
+						7,
+						13,
+						9,
+						15
+					],
+					"texture": "#flame",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				0.1,
+				7
+			],
+			"to": [
+				9,
+				10.1,
+				9
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"up": {
+					"uv": [
+						7,
+						6,
+						9,
+						8
+					],
+					"texture": "#flame",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				0,
+				6.9
+			],
+			"to": [
+				9,
+				10,
+				8.9
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"north": {
+					"uv": [
+						7,
+						6,
+						9,
+						16
+					],
+					"texture": "#flame",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"from": [
+				7.1,
+				0,
+				7
+			],
+			"to": [
+				9.1,
+				10,
+				9
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"east": {
+					"uv": [
+						7,
+						6,
+						9,
+						16
+					],
+					"texture": "#flame",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"from": [
+				7,
+				0,
+				7.1
+			],
+			"to": [
+				9,
+				10,
+				9.1
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"south": {
+					"uv": [
+						7,
+						6,
+						9,
+						16
+					],
+					"texture": "#flame",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"from": [
+				6.9,
+				0,
+				7
+			],
+			"to": [
+				8.9,
+				10,
+				9
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"west": {
+					"uv": [
+						7,
+						6,
+						9,
+						16
+					],
+					"texture": "#flame",
+					"tintindex": 0
+				}
+			}
+		}
+	]
+}

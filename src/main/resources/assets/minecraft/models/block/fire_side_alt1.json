@@ -1,0 +1,92 @@
+{
+	"parent": "minecraft:block/template_fire_side_alt",
+	"textures": {
+		"fire": "minecraft:block/fire_1",
+		"flame": "chem-torches-justfatlard:block/fire_1_grey"
+	},
+	"elements": [
+		{
+			"from": [
+				0,
+				0,
+				0.01
+			],
+			"to": [
+				16,
+				22.4,
+				0.01
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"south": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#fire"
+				},
+				"north": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#fire"
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				0,
+				0.26
+			],
+			"to": [
+				16,
+				22.4,
+				0.26
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"south": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#flame",
+					"tintindex": 0
+				}
+			}
+		},
+		{
+			"from": [
+				0,
+				0,
+				-0.24
+			],
+			"to": [
+				16,
+				22.4,
+				-0.24
+			],
+			"shade_direction_override": "up",
+			"faces": {
+				"north": {
+					"uv": [
+						16,
+						0,
+						0,
+						16
+					],
+					"texture": "#flame",
+					"tintindex": 0
+				}
+			}
+		}
+	]
+}

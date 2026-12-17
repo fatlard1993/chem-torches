@@ -1,0 +1,43 @@
+{
+	"schemaVersion": 1,
+	"id": "chem-torches-justfatlard",
+	"version": "${version}",
+	"name": "Chem Torches",
+	"description": "Feed a campfire sulfur, copper, gunpowder and more, and it burns the colour of the flame test",
+	"authors": [
+		"justfatlard"
+	],
+	"contact": {
+		"homepage": "https://github.com/fatlard1993/chem-torches",
+		"sources": "https://github.com/fatlard1993/chem-torches",
+		"issues": "https://github.com/fatlard1993/chem-torches/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/chem-torches-justfatlard/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"justfatlard.chem_torches.ChemTorches"
+		]
+	},
+	"mixins": [
+		"chem-torches-justfatlard.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=${loaderVersion}",
+		"fabric-api": "${fabricApiVersion}",
+		"minecraft": "${minecraftDependency}",
+		"java": ">=25",
+		"pandorical": ">=15.25.0"
+	},
+	"breaks": {
+		"pandorical": "<15.0.0"
+	},
+	"custom": {
+		"modmenu": {
+			"links": {
+				"modmenu.donate": "https://github.com/sponsors/fatlard1993"
+			}
+		}
+	}
+}

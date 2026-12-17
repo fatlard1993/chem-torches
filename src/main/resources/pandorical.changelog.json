@@ -1,0 +1,13 @@
+{
+	"overview": [
+		"The flame test, in your fires. Sulfur burns blue, copper green, gunpowder lilac, bone meal orange red, dried kelp yellow and redstone crimson: feed one to a campfire, throw it into a fire, or craft it into a torch that burns that colour."
+	],
+	"group": "Building",
+	"versions": {
+		"1.0.0": [
+			"Use sulfur, copper, gunpowder, bone meal, dried kelp or redstone on a lit campfire, or throw it on, and its flame burns that colour, as each element does in a chemist's flame test. One is spent, and more of the same colour costs nothing. Water, a shovel or a splash potion washes the colour out, and a soul campfire keeps its own blue.",
+			"Coloured torches: sulfur, potassium, calcium, sodium and strontium torches, crafted like the copper torch with sulfur, gunpowder, bone meal, dried kelp or redstone over coal and a stick, flame and sparks in their colour.",
+			"Throw any of them into a fire and the fire round it burns that colour for a while, longer the more you throw."
+		]
+	}
+}
