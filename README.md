@@ -6,7 +6,7 @@ The flame test, in your fires.
 
 A chemist names an element by the colour it burns: a pinch of it in a flame, and copper turns the flame green, sodium yellow, potassium lilac. The game already knows the trick, since a copper torch burns green. Chem Torches carries it to campfires, to fire, and to torches of every colour.
 
-![A row of campfires at dusk, each with a torch on a stone post behind it: a plain orange fire and torch, then blue, green, lilac, orange red, yellow and crimson fires, each torch's flame the colour of the fire in front of it](screenshots/campfires.png)
+![A row of campfires at dusk, each with a torch on a stone post behind it: a plain orange fire and torch, then blue, green, lilac, orange red, yellow and crimson fires, each torch's flame the colour of the fire in front of it](screenshots/campfires.jpg)
 
 ## What burns what
 
