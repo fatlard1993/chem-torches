@@ -45,4 +45,4 @@ Throw a chem into a fire and it burns up, and the fire round it, two blocks each
 
 ## Installing
 
-Server side, beside [Pandorical](https://github.com/fatlard1993/pandorical); players need Pandorical, which draws the colours. Campfires, torches and fire are all vanilla's, painted.
+Server side, beside [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical); players need Pandorical, which draws the colours. Campfires, torches and fire are all vanilla's, painted.
