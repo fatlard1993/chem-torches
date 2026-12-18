@@ -1,5 +1,7 @@
 # Chem Torches
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/chem-torches"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 The flame test, in your fires.
 
 A chemist names an element by the colour it burns: a pinch of it in a flame, and copper turns the flame green, sodium yellow, potassium lilac. The game already knows the trick, since a copper torch burns green. Chem Torches carries it to campfires, to fire, and to torches of every colour.
