@@ -10,12 +10,15 @@ import justfatlard.chem_torches.Torches;
 import justfatlard.pandorical.gametest.Smoke;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
+import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableMesh;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -102,6 +105,7 @@ public final class TorchesAndFire implements FabricClientGameTest {
 				"a plain torch set where a calcium one was broken that tick is calcium"));
 			check(tint(session, standing[0]) == Painting.UNPAINTED, "a plain torch set where a calcium one was broken "
 				+ "that tick is drawn " + hex(tint(session, standing[0])));
+			check(tintedFaces(session.context(), standing[0]) == 0, "a plain torch gives faces of its colour layer");
 
 			// Redstone thrown into fire: all of it burns, and the fire round it goes red.
 			BlockPos[] fire = new BlockPos[2];
@@ -202,6 +206,22 @@ public final class TorchesAndFire implements FabricClientGameTest {
 			var source = client.getBlockColors().getTintSource(state, 0);
 			if (source == null) throw new AssertionError("the client draws no tint on " + state + " at " + pos);
 			return source.colorInWorld(state, client.level, pos);
+		});
+	}
+
+	/**
+	 * How many tinted faces the block's model gives at this spot, through the renderer API that
+	 * Sodium draws by too: its colour layer, wherever it is not left out.
+	 */
+	static int tintedFaces(ClientGameTestContext context, BlockPos pos) {
+		return context.computeOnClient(client -> {
+			BlockState state = client.level.getBlockState(pos);
+			MutableMesh mesh = Renderer.get().mutableMesh();
+			client.getModelManager().getBlockStateModelSet().get(state)
+				.emitQuads(mesh.emitter(), client.level, pos, state, RandomSource.create(42L), side -> false);
+			int[] count = {0};
+			mesh.forEach(quad -> { if (quad.tintIndex() >= 0) count[0]++; });
+			return count[0];
 		});
 	}
 
