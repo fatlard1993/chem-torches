@@ -66,6 +66,14 @@ public final class TorchesAndFire implements FabricClientGameTest {
 				check(Torches.at(level, standing[0]) == Additive.SULFUR, "the torch placed is not sulfur's");
 				ItemStack picked = level.getBlockState(standing[0]).getCloneItemStack(level, standing[0], false);
 				check(picked.is(sulfurTorch), "picking a sulfur torch gives " + picked);
+				if (net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("block-tip")) {
+					BlockState torchState = level.getBlockState(standing[0]);
+					ServerPlayer looking = server.getPlayerList().getPlayers().getFirst();
+					String named = justfatlard.block_tip.api.BlockTipApi.nameFor(level, standing[0], torchState, looking);
+					check(sulfurTorch.getDescriptionId().equals(named), "Block Tip names a sulfur torch " + named);
+					ItemStack drawn = justfatlard.block_tip.api.BlockTipApi.iconFor(level, standing[0], torchState, looking);
+					check(drawn != null && drawn.is(sulfurTorch), "Block Tip draws a sulfur torch as " + drawn);
+				}
 
 				Direction side = player.getDirection().getOpposite();
 				use(player, post, side, sodiumTorch, 1);
@@ -76,6 +84,13 @@ public final class TorchesAndFire implements FabricClientGameTest {
 			session.waitTicks(5);
 			check(tint(session, standing[0]) == Additive.SULFUR.argb, "a sulfur torch is drawn " + hex(tint(session, standing[0])));
 			check(tint(session, onWall[0]) == Additive.SODIUM.argb, "a sodium wall torch is drawn " + hex(tint(session, onWall[0])));
+
+			// Its flame: grey under the tint, or blue over vanilla's orange comes out all but black.
+			String[] flame = session.context().computeOnClient(client -> new String[] {
+				flameAt(client, standing[0]), flameAt(client, standing[0].above(3))});
+			check(flame[0].startsWith("minecraft:flame_grey"), "a sulfur torch's flame wears " + flame[0]);
+			check(flame[0].endsWith(hex(Additive.SULFUR.argb).substring(2)), "a sulfur torch's flame is coloured " + flame[0]);
+			check(flame[1].startsWith("minecraft:flame "), "a flame away from any colour wears " + flame[1]);
 
 			// Knocking the post out takes both torches down with it: the wall one loses its wall,
 			// the standing one its floor. Each comes back as itself.
@@ -228,6 +243,42 @@ public final class TorchesAndFire implements FabricClientGameTest {
 
 	static int tintedFaces(ClientGameTestContext context, BlockPos pos) {
 		return faces(context, pos, 0);
+	}
+
+	/**
+	 * The sprite and colour of a flame particle made as the block here gives off its own: inside
+	 * Pandorical's emit hook, as ClientLevel's animate tick runs it. Reached by reflection, since a
+	 * mod's tests compile without Pandorical's client classes.
+	 */
+	private static String flameAt(net.minecraft.client.Minecraft client, BlockPos pos) {
+		try {
+			Class<?> store = Class.forName("justfatlard.pandorical.client.renderer.PositionalTintStore");
+			BlockState state = client.level.getBlockState(pos);
+			store.getMethod("emitFrom", BlockState.class, BlockPos.class).invoke(null, state, pos);
+			net.minecraft.client.particle.Particle particle;
+			try {
+				particle = client.particleEngine.createParticle(net.minecraft.core.particles.ParticleTypes.FLAME,
+					pos.getX() + 0.5, pos.getY() + 0.7, pos.getZ() + 0.5, 0, 0, 0);
+			} finally {
+				store.getMethod("doneEmitting").invoke(null);
+			}
+			Class<?> quad = net.minecraft.client.particle.SingleQuadParticle.class;
+			var sprite = (net.minecraft.client.renderer.texture.TextureAtlasSprite) field(quad, "sprite").get(particle);
+			int rgb = 0;
+			for (String channel : new String[] {"rCol", "gCol", "bCol"}) {
+				rgb = rgb << 8 | Math.round(field(quad, channel).getFloat(particle) * 255);
+			}
+			particle.remove();
+			return sprite.contents().name() + " " + String.format("%06X", rgb);
+		} catch (ReflectiveOperationException e) {
+			throw new AssertionError("could not look at a flame particle", e);
+		}
+	}
+
+	private static java.lang.reflect.Field field(Class<?> owner, String name) throws NoSuchFieldException {
+		java.lang.reflect.Field field = owner.getDeclaredField(name);
+		field.setAccessible(true);
+		return field;
 	}
 
 	private static String names(List<ItemEntity> items) {

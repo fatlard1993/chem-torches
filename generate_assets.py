@@ -351,6 +351,12 @@ if __name__ == "__main__":
         write_png(os.path.join(blocks, name + "_grey.png"), grey(vanilla("block/%s.png" % name)))
         with open(os.path.join(blocks, name + "_grey.png.mcmeta"), "wb") as out:
             out.write(vanilla_bytes("textures/block/%s.png.mcmeta" % name))
+    # The particles a coloured torch or campfire gives off, grey for Pandorical to colour: it
+    # swaps a tinted particle onto <sprite>_grey, and vanilla's particle atlas takes in every
+    # texture under textures/particle.
+    particles = os.path.join(HERE, "src/main/resources/assets/minecraft/textures/particle")
+    for name in ("flame", "lava"):
+        write_png(os.path.join(particles, name + "_grey.png"), grey(vanilla("particle/%s.png" % name)))
     torch = vanilla("block/torch.png")
     hot = lambda px: is_flame(px, hottest=200)
     write_png(os.path.join(blocks, "torch_grey.png"), grey(torch, hot))
