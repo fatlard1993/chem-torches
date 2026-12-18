@@ -30,6 +30,9 @@
 		"java": ">=25",
 		"pandorical": ">=15.25.0"
 	},
+	"suggests": {
+		"block-tip": "*"
+	},
 	"breaks": {
 		"pandorical": "<15.0.0"
 	},

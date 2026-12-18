@@ -128,6 +128,12 @@ public final class Torches {
 		GONE.computeIfAbsent(level, l -> new ArrayList<>()).add(pos.immutable());
 	}
 
+	/** The coloured torch item standing here, or null for a plain torch or none. */
+	public static Item itemAt(ServerLevel level, BlockPos pos) {
+		Additive additive = at(level, pos);
+		return additive == null ? null : ITEMS.get(additive);
+	}
+
 	/** What a coloured torch picks as in creative: itself, where vanilla would give a plain torch. */
 	public static ItemStack picked(ServerLevel level, BlockPos pos, ItemStack vanilla) {
 		Additive additive = at(level, pos);
