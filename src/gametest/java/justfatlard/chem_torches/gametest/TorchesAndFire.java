@@ -124,6 +124,7 @@ public final class TorchesAndFire implements FabricClientGameTest {
 			session.waitTicks(10);
 			session.onServer(server -> check(thrown[0].isRemoved(), "redstone thrown into fire did not burn"));
 			check(tint(session, fire[0]) == Additive.STRONTIUM.argb, "fire with redstone in it is drawn " + hex(tint(session, fire[0])));
+			check(faces(session.context(), fire[0], 1) == 0, "fire with redstone in it still gives vanilla's flame");
 			check(tint(session, fire[1]) == Additive.STRONTIUM.argb, "fire beside it is drawn " + hex(tint(session, fire[1])));
 
 			// A burning block's fire dies and lights again, here and a step over. In reach of the
@@ -210,19 +211,23 @@ public final class TorchesAndFire implements FabricClientGameTest {
 	}
 
 	/**
-	 * How many tinted faces the block's model gives at this spot, through the renderer API that
-	 * Sodium draws by too: its colour layer, wherever it is not left out.
+	 * How many faces of a tint index the block's model gives at this spot, through the renderer API
+	 * that Sodium draws by too: 0 is the colour layer, 1 vanilla's flame, the unpainted look.
 	 */
-	static int tintedFaces(ClientGameTestContext context, BlockPos pos) {
+	static int faces(ClientGameTestContext context, BlockPos pos, int tintIndex) {
 		return context.computeOnClient(client -> {
 			BlockState state = client.level.getBlockState(pos);
 			MutableMesh mesh = Renderer.get().mutableMesh();
 			client.getModelManager().getBlockStateModelSet().get(state)
 				.emitQuads(mesh.emitter(), client.level, pos, state, RandomSource.create(42L), side -> false);
 			int[] count = {0};
-			mesh.forEach(quad -> { if (quad.tintIndex() >= 0) count[0]++; });
+			mesh.forEach(quad -> { if (quad.tintIndex() == tintIndex) count[0]++; });
 			return count[0];
 		});
+	}
+
+	static int tintedFaces(ClientGameTestContext context, BlockPos pos) {
+		return faces(context, pos, 0);
 	}
 
 	private static String names(List<ItemEntity> items) {

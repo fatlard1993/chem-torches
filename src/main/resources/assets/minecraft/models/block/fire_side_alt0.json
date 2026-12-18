@@ -25,7 +25,8 @@
 						0,
 						16
 					],
-					"texture": "#fire"
+					"texture": "#fire",
+					"tintindex": 1
 				},
 				"north": {
 					"uv": [
@@ -34,7 +35,8 @@
 						0,
 						16
 					],
-					"texture": "#fire"
+					"texture": "#fire",
+					"tintindex": 1
 				}
 			}
 		},

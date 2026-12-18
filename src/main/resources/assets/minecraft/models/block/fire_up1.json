@@ -36,7 +36,8 @@
 						16
 					],
 					"texture": "#fire",
-					"rotation": 270
+					"rotation": 270,
+					"tintindex": 1
 				}
 			}
 		},
@@ -71,7 +72,8 @@
 						16
 					],
 					"texture": "#fire",
-					"rotation": 90
+					"rotation": 90,
+					"tintindex": 1
 				}
 			}
 		},

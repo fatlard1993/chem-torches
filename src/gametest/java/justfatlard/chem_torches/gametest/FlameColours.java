@@ -45,6 +45,7 @@ public final class FlameColours implements FabricClientGameTest {
 			check(tint(session, fire[0]) == Painting.UNPAINTED, "an unfed campfire's colour layer is drawn: "
 				+ hex(tint(session, fire[0])));
 			// Left out, not just see-through: Sodium draws every tint opaque, and the layer showed grey.
+			check(TorchesAndFire.faces(session.context(), fire[0], 1) > 0, "an unfed campfire gives none of vanilla's flame");
 			check(TorchesAndFire.tintedFaces(session.context(), fire[0]) == 0, "an unfed campfire gives "
 				+ TorchesAndFire.tintedFaces(session.context(), fire[0]) + " faces of its colour layer");
 
@@ -61,6 +62,9 @@ public final class FlameColours implements FabricClientGameTest {
 			check(tint(session, fire[0]) == Additive.COPPER.argb, "a copper fire is drawn "
 				+ hex(tint(session, fire[0])) + ", not copper's green");
 			check(TorchesAndFire.tintedFaces(session.context(), fire[0]) > 0, "a copper fire gives no faces of its colour layer");
+			// Vanilla's orange is left out, not covered: its planes showed through where the coloured ones cross.
+			check(TorchesAndFire.faces(session.context(), fire[0], 1) == 0, "a copper fire still gives "
+				+ TorchesAndFire.faces(session.context(), fire[0], 1) + " faces of vanilla's flame");
 
 			session.onServer(server -> {
 				ItemStack held = feed(session.player(), fire[0], Items.SULFUR, 1);

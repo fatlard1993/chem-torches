@@ -290,6 +290,10 @@ def vanilla_bytes(path):
         return jar.read("assets/minecraft/" + path)
 
 
+# Textures that are all flame. A torch's is its stick too, so its own faces stay whatever is painted.
+FLAME_ONLY = {"campfire_fire", "fire_0", "fire_1"}
+
+
 def colour_layer(elements, gap):
     """A copy of every flame face, alone in an element pushed `gap` out along its normal."""
     layer = []
@@ -320,6 +324,13 @@ def build_model(name, gap):
     layer = colour_layer(elements, gap)
     assert layer, "%s: no flame faces" % name
     elements = json.loads(json.dumps(elements).replace('"#flame_source"', '"#%s"' % source))
+    if textures[source].split("/")[-1] in FLAME_ONLY:
+        # Pandorical's unpainted look: left out where a colour is painted, so none of vanilla's
+        # orange shows where the crossed planes of the coloured layer meet.
+        for element in elements:
+            for face in element["faces"].values():
+                if face["texture"] == "#" + source:
+                    face["tintindex"] = 1
     return dict(model, textures=textures, elements=elements + layer)
 
 
