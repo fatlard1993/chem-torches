@@ -4,6 +4,9 @@
 	],
 	"group": "Building",
 	"versions": {
+		"1.0.2": [
+			"The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+		],
 		"1.0.1": [
 			"A coloured campfire or fire has no orange seam down its middle: vanilla's flame is left out wherever a colour burns, instead of showing where the coloured planes cross.",
 			"Block tip names a coloured torch for its colour and draws it, rather than calling every one a torch.",
