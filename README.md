@@ -43,6 +43,10 @@ They stand and hang on walls as any torch does, give the same light, and come ba
 
 Throw a chem into a fire and it burns up, and the fire round it, two blocks each way, burns its colour: twenty seconds for each one thrown, up to five minutes. Fire that catches there while it lasts takes the colour too, so a burning log stays coloured as its flames come and go. When the time runs out it is orange again. Soul fire keeps its own blue: a chem thrown into it burns up like anything else and colours nothing.
 
+## With Block Tip
+
+With [Block Tip](https://github.com/fatlard1993/block-tip) installed, looking at a coloured torch names it and draws it as itself, a Sulfur Torch with its blue flame, rather than as a plain torch.
+
 ## Installing
 
 Server side, beside [Fabric API](https://modrinth.com/mod/fabric-api) and [Pandorical](https://github.com/fatlard1993/pandorical); players need Pandorical, which draws the colours. Campfires, torches and fire are all vanilla's, painted.
