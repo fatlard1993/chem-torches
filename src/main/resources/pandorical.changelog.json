@@ -4,6 +4,9 @@
 	],
 	"group": "Building",
 	"versions": {
+		"1.0.3": [
+			"Won't load beside a Block Tip older than 1.3.0, whose missing icon call would crash the game at startup."
+		],
 		"1.0.1": [
 			"A coloured campfire or fire has no orange seam down its middle: vanilla's flame is left out wherever a colour burns, instead of showing where the coloured planes cross.",
 			"Block tip names a coloured torch for its colour and draws it, rather than calling every one a torch.",
