@@ -16,6 +16,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -24,6 +25,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -50,6 +53,9 @@ public final class TorchesAndFire implements FabricClientGameTest {
 			session.onServer(server -> {
 				check(server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE,
 					ChemTorches.id("sulfur_torch"))).isPresent(), "the sulfur torch has no recipe");
+				check(crafted(server, Items.POTATO).is(Torches.ITEMS.get(Additive.POTASSIUM)), "a potato over coal and a stick makes " + crafted(server, Items.POTATO));
+				check(crafted(server, Items.POISONOUS_POTATO).is(Torches.ITEMS.get(Additive.POTASSIUM)), "a poisonous potato over coal and a stick makes " + crafted(server, Items.POISONOUS_POTATO));
+				check(crafted(server, Items.GUNPOWDER).isEmpty(), "gunpowder over coal and a stick still makes " + crafted(server, Items.GUNPOWDER));
 				check(!Torches.ITEMS.containsKey(Additive.COPPER), "copper has a torch of its own, beside vanilla's");
 
 				ServerLevel level = server.overworld();
@@ -193,6 +199,13 @@ public final class TorchesAndFire implements FabricClientGameTest {
 				check(thrown[1].isAlive() && thrown[1].getItem().getCount() == 2,
 					"a campfire took " + (3 - thrown[1].getItem().getCount()) + " of 3 bone meal thrown on it");
 				thrown[1].discard();
+				thrown[1] = drop(level, campfire[0], new ItemStack(Items.POTATO, 2));
+			});
+			session.waitTicks(20);
+			session.onServer(server -> {
+				check(Campfires.at(server.overworld(), campfire[0]).orElse(null) == Additive.POTASSIUM, "a potato thrown on a campfire did not turn it lilac");
+				check(thrown[1].isAlive() && thrown[1].getItem().getCount() == 1, "a campfire did not take one of 2 potatoes thrown on it");
+				thrown[1].discard();
 			});
 		});
 	}
@@ -203,6 +216,12 @@ public final class TorchesAndFire implements FabricClientGameTest {
 		player.gameMode.useItemOn(player, player.level(), player.getMainHandItem(), InteractionHand.MAIN_HAND,
 			new BlockHitResult(click, face, pos, false));
 		return player.getMainHandItem();
+	}
+
+	private static ItemStack crafted(MinecraftServer server, Item chem) {
+		CraftingInput input = CraftingInput.of(1, 3, List.of(new ItemStack(chem), new ItemStack(Items.COAL), new ItemStack(Items.STICK)));
+		return server.getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, server.overworld())
+			.map(recipe -> recipe.value().assemble(input)).orElse(ItemStack.EMPTY);
 	}
 
 	private static ItemEntity drop(ServerLevel level, BlockPos pos, ItemStack stack) {

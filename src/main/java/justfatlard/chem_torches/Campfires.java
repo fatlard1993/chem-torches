@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipePropertySet;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Blocks;
@@ -72,7 +73,7 @@ public final class Campfires {
 		if (!state.is(Blocks.CAMPFIRE) || !state.getValue(CampfireBlock.LIT)) return InteractionResult.PASS;
 		ItemStack stack = player.getItemInHand(hand);
 		Optional<Additive> additive = Additive.of(stack);
-		if (additive.isEmpty()) return InteractionResult.PASS;
+		if (additive.isEmpty() || cooks(level, stack)) return InteractionResult.PASS;
 
 		// Taken even when nothing changes, or the click carries on to the item: dried kelp gets
 		// eaten and a sulfur block gets placed against the fire.
@@ -82,6 +83,11 @@ public final class Campfires {
 			colour(server, campfire, additive.get());
 		});
 		return InteractionResult.SUCCESS;
+	}
+
+	/** A potato held to a campfire is there to be baked. */
+	private static boolean cooks(Level level, ItemStack stack) {
+		return level.recipeAccess().propertySet(RecipePropertySet.CAMPFIRE_INPUT).test(stack);
 	}
 
 	public static void colour(ServerLevel level, CampfireBlockEntity campfire, Additive additive) {

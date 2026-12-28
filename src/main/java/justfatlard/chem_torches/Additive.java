@@ -16,7 +16,7 @@ import net.minecraft.world.item.Items;
 public enum Additive implements StringRepresentable {
 	SULFUR("sulfur", 0xFF3D7DFF, List.of(Items.SULFUR)),
 	COPPER("copper", 0xFF3FE08A, List.of(Items.COPPER_INGOT, Items.RAW_COPPER, Items.COPPER_NUGGET)),
-	POTASSIUM("potassium", 0xFFC58CFF, List.of(Items.GUNPOWDER)),
+	POTASSIUM("potassium", 0xFFC58CFF, List.of(Items.POTATO, Items.POISONOUS_POTATO)),
 	CALCIUM("calcium", 0xFFFF5A2E, List.of(Items.BONE_MEAL)),
 	SODIUM("sodium", 0xFFFFD21F, List.of(Items.DRIED_KELP)),
 	STRONTIUM("strontium", 0xFFE8132F, List.of(Items.REDSTONE));

@@ -13,11 +13,14 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
@@ -82,12 +85,22 @@ public final class FlameColours implements FabricClientGameTest {
 				check(Campfires.at(level, fire[0]).isEmpty(), "a doused fire kept its colour");
 
 				// Unlit, it takes nothing.
-				ItemStack held = feed(session.player(), fire[0], Items.GUNPOWDER, 1);
-				check(held.getCount() == 1 && Campfires.at(level, fire[0]).isEmpty(), "an unlit campfire took gunpowder");
+				ItemStack held = feed(session.player(), fire[0], Items.POISONOUS_POTATO, 1);
+				check(held.getCount() == 1 && Campfires.at(level, fire[0]).isEmpty(), "an unlit campfire took a poisonous potato");
 
 				level.setBlock(fire[0], level.getBlockState(fire[0]).setValue(CampfireBlock.LIT, true), 3);
 				feed(session.player(), fire[0], Items.REDSTONE, 1);
 				check(Campfires.at(level, fire[0]).orElse(null) == Additive.STRONTIUM, "a relit fire did not take redstone");
+
+				held = feed(session.player(), fire[0], Items.GUNPOWDER, 1);
+				check(held.getCount() == 1 && Campfires.at(level, fire[0]).orElse(null) == Additive.STRONTIUM, "a campfire still takes gunpowder");
+				held = feed(session.player(), fire[0], Items.POTATO, 1);
+				check(held.isEmpty() && ((CampfireBlockEntity) level.getBlockEntity(fire[0])).getItems().stream().anyMatch(food -> food.is(Items.POTATO)),
+					"a potato held to a campfire was not put on to bake");
+				check(Campfires.at(level, fire[0]).orElse(null) == Additive.STRONTIUM, "a potato put on to bake changed the flame");
+				held = feed(session.player(), fire[0], Items.POISONOUS_POTATO, 1);
+				check(held.isEmpty() && Campfires.at(level, fire[0]).orElse(null) == Additive.POTASSIUM, "a poisonous potato did not turn the fire lilac");
+				feed(session.player(), fire[0], Items.REDSTONE, 1);
 			});
 			session.waitTicks(5);
 			check(tint(session, fire[0]) == Additive.STRONTIUM.argb, "a relit fire fed redstone is drawn "
@@ -97,6 +110,8 @@ public final class FlameColours implements FabricClientGameTest {
 			session.onServer(server -> {
 				ServerLevel level = server.overworld();
 				level.destroyBlock(fire[0], false);
+				// The potato that was baking, which would fall into the new fire and turn it lilac.
+				level.getEntitiesOfClass(ItemEntity.class, new AABB(fire[0]).inflate(2)).forEach(ItemEntity::discard);
 				level.setBlock(fire[0], Blocks.CAMPFIRE.defaultBlockState(), 3);
 				check(Campfires.at(level, fire[0]).isEmpty(), "a campfire built where a red one stood is red");
 			});

@@ -3,7 +3,10 @@
 	"category": "misc",
 	"key": {
 		"#": "minecraft:stick",
-		"C": "minecraft:gunpowder",
+		"C": [
+			"minecraft:potato",
+			"minecraft:poisonous_potato"
+		],
 		"X": [
 			"minecraft:coal",
 			"minecraft:charcoal"

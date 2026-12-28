@@ -1,11 +1,14 @@
 {
 	"parent": "minecraft:recipes/root",
 	"criteria": {
-		"has_gunpowder": {
+		"has_potato": {
 			"conditions": {
 				"items": [
 					{
-						"items": "minecraft:gunpowder"
+						"items": [
+							"minecraft:potato",
+							"minecraft:poisonous_potato"
+						]
 					}
 				]
 			},
@@ -21,7 +24,7 @@
 	"requirements": [
 		[
 			"has_the_recipe",
-			"has_gunpowder"
+			"has_potato"
 		]
 	],
 	"rewards": {

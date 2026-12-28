@@ -14,14 +14,14 @@ A chemist names an element by the colour it burns: a pinch of it in a flame, and
 |---|---|---|
 | Sulfur | blue | Sulfur burns with a blue flame. |
 | Copper ingot, raw copper or a copper nugget | green | Copper, the copper torch's green. |
-| Gunpowder | lilac | The potassium in its saltpetre. |
+| Potato or poisonous potato | lilac | Potassium: potatoes are full of it. |
 | Bone meal | orange red | The calcium in bone. |
 | Dried kelp | yellow | Sodium: kelp was once burned for its soda ash. |
 | Redstone | crimson | No element at all, so it borrows strontium's red, the red of a flare. |
 
 ## Campfires
 
-Use a chem on a lit campfire, or throw it on. One is spent, a puff of coloured sparks goes up, and the flame burns that colour for as long as the fire does. Feed it another and the colour changes; more of the colour it already burns costs nothing.
+Use a chem on a lit campfire, or throw it on. One is spent, a puff of coloured sparks goes up, and the flame burns that colour for as long as the fire does. Feed it another and the colour changes; more of the colour it already burns costs nothing. A campfire bakes a potato you hold to it, as ever, so throw one on for the colour, or hold a poisonous one to it.
 
 Water, a shovel or a splash potion puts a campfire out, and the colour washes out with it: light it again and it burns orange. Breaking it does the same. A soul campfire keeps its own blue and takes nothing.
 
@@ -32,7 +32,7 @@ Five coloured torches, made the way the copper torch is: the chem over coal or c
 | Torch | Made with | Flame |
 |---|---|---|
 | Sulfur Torch | sulfur | blue |
-| Potassium Torch | gunpowder | lilac |
+| Potassium Torch | potato or poisonous potato | lilac |
 | Calcium Torch | bone meal | orange red |
 | Sodium Torch | dried kelp | yellow |
 | Strontium Torch | redstone | crimson |
